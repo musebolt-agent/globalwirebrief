@@ -1,0 +1,4 @@
+.webhook_secret
+worker/.webhook_secret
+telegram-bot/state.json
+.env

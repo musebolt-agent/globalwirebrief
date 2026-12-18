@@ -9,13 +9,28 @@
 <link rel="alternate" type="application/rss+xml" title="GlobalWireBrief" href="/feed.xml"></head><body>
 <div class="topbar"><span>Friday, December 18, 2026</span><span>Summaries from public sources · Updated 13:52 UTC</span></div>
 <header><a class="logo" href="/">Global<span>Wire</span>Brief</a><div class="tag">World, markets and politics — brief, sourced, in plain English.</div></header>
-<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a></nav>
+<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a><a href="/subscribe/">Subscribe</a></nav>
 <main class="wrap"><h1>World / War</h1><p class='dek'>Latest world / war briefings, summarized from public reporting with full source attribution.</p><div class='grid'><article class="card"><div class="kicker">World / War</div>
 <h2><a href="/article/ukraine-strikes-crimea-bridge-traffic-suspended/">Ukraine Strikes Crimea Bridge Again, Traffic Suspended, Official Says</a></h2><p>Traffic on Russia&#x27;s 19-kilometre bridge to Crimea was halted on Friday after a new Ukrainian attack, according to the peninsula&#x27;s Moscow-installed leadership, with the scale of damage still unclear.</p>
 <div class="meta">December 18, 2026 · 13:52 UTC · Source: Reuters</div></article><article class="card"><div class="kicker">World / War</div>
 <h2><a href="/article/iran-tanker-attacks-oil-risk-premium/">Oil Holds Near Weekly High as Tanker Attacks Revive Supply Fears</a></h2><p>Crude eased slightly in early Friday trade but stayed on track for a roughly 5% weekly gain after Iran hit at least eight tankers in a single day, the most since the war began.</p>
-<div class="meta">December 18, 2026 · 13:52 UTC · Source: Reuters</div></article></div></main>
+<div class="meta">December 18, 2026 · 13:52 UTC · Source: Reuters</div></article></div><section class="subscribe" id="subscribe"><h2>The briefing, in your inbox</h2>
+<p>Free email updates when new world, markets and politics briefings publish. No spam, unsubscribe anytime.</p>
+<form id="gwb-sub-form"><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Subscribe free</button></form>
+<div class="msg" id="gwb-sub-msg" role="status"></div>
+<div class="fine">We store only your email address to send briefings. <a href="/unsubscribe/">Unsubscribe</a></div></section>
+<script>
+document.getElementById('gwb-sub-form').addEventListener('submit',async function(e){
+e.preventDefault();var f=e.target,m=document.getElementById('gwb-sub-msg');
+m.textContent='Subscribing…';
+try{var r=await fetch('https://globalwirebrief-api.magiccosmos765.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({email:f.email.value,website:f.website.value})});
+var d=await r.json();m.textContent=d.message||d.error||'Something went wrong.';
+if(d.ok)f.reset();}catch(err){m.textContent='Network error. Please try again.';}});
+</script></main>
 <footer><div class="wrap"><strong>GlobalWireBrief</strong> publishes short English-language briefings rewritten and summarized from publicly available reporting by established news organizations. We do not claim exclusives and we credit and link the original source on every article.<br><br>
 <strong>Disclaimer:</strong> Content is for general information only and is not financial, investment, legal or other professional advice. Markets and fast-moving events can change after publication; always check the linked original source before acting.<br><br>
-<a href="/about/">About &amp; Sources</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 GlobalWireBrief</div></footer>
+<a href="/about/">About &amp; Sources</a> · <a href="/subscribe/">Subscribe</a> · <a href="/unsubscribe/">Unsubscribe</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 GlobalWireBrief</div></footer>
 </body></html>

@@ -9,15 +9,30 @@
 <link rel="alternate" type="application/rss+xml" title="GlobalWireBrief" href="/feed.xml"></head><body>
 <div class="topbar"><span>Friday, December 18, 2026</span><span>Summaries from public sources · Updated 13:52 UTC</span></div>
 <header><a class="logo" href="/">Global<span>Wire</span>Brief</a><div class="tag">World, markets and politics — brief, sourced, in plain English.</div></header>
-<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a></nav>
+<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a><a href="/subscribe/">Subscribe</a></nav>
 <main class="wrap"><article class="article"><div class="kicker"><a href="/markets/">Markets</a></div>
 <h1>Bank of Japan Raises Rates to a 31-Year High of 1.5%</h1><p class="dek">Japan&#x27;s central bank lifted its policy rate by 25 basis points on Friday in a widely expected 7-2 vote, moving to keep inflation from overshooting its 2% target.</p>
 <div class="meta">Published December 18, 2026 · 13:52 UTC · Briefing by GlobalWireBrief · Source: Reuters, December 18, 2026</div>
 <div class="keybox"><strong>Key points</strong><ul><li>The Bank of Japan raised its policy rate by 25 basis points to 1.5%.</li><li>The decision passed 7-2; two board members wanted rates held steady.</li><li>It is the highest Japanese policy rate in 31 years.</li><li>Governor Kazuo Ueda was due to explain the decision at a briefing later Friday.</li></ul></div><p>The Bank of Japan raised interest rates to a 31-year high on Friday, Reuters reported, in a widely expected move aimed at preventing inflation from overshooting the central bank&#x27;s 2% target.</p><p>At the end of its two-day meeting, the bank lifted its policy rate by 25 basis points to 1.5%. The decision was approved by seven votes to two, with board members Toichiro Asada and Ayano Sato dissenting in favour of keeping rates unchanged.</p><p>The increase caps a week of major central bank decisions in which the European Central Bank also raised rates while the Bank of England held steady, leaving global monetary policy moving in different directions into 2027. Governor Kazuo Ueda was scheduled to brief reporters at 3:30 p.m. local time (0630 GMT) on the reasoning behind the move and the outlook for further tightening.</p><p>For markets, the question now is pace: how quickly the BOJ follows this step with another, and what higher Japanese borrowing costs mean for the yen, government bond yields and investors who have long funded trades in the low-rate currency.</p>
 <h2>Why it matters</h2><p>Japan spent decades as the world&#x27;s low-rate anchor. A policy rate at a 31-year high, with the door open to more, affects the yen, global bond yields and carry trades far beyond Japan.</p>
 <div class="sourcebox"><strong>Source &amp; attribution:</strong> This briefing is an original summary rewritten from public reporting by Reuters (December 18, 2026). It is not a copy of the original article and GlobalWireBrief claims no exclusive reporting. Read the full original here: <a href="https://www.reuters.com/markets/asia/boj-raises-interest-rates-31-year-high-2026-12-18/" rel="noopener" target="_blank">https://www.reuters.com/markets/asia/boj-raises-interest-rates-31-year-high-2026-12-18/</a><br><br>Not financial advice. Events may develop after publication.</div>
-<p><a href="/markets/">More Markets briefings →</a></p></article></main>
+<p><a href="/markets/">More Markets briefings →</a></p></article><section class="subscribe" id="subscribe"><h2>The briefing, in your inbox</h2>
+<p>Free email updates when new world, markets and politics briefings publish. No spam, unsubscribe anytime.</p>
+<form id="gwb-sub-form"><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Subscribe free</button></form>
+<div class="msg" id="gwb-sub-msg" role="status"></div>
+<div class="fine">We store only your email address to send briefings. <a href="/unsubscribe/">Unsubscribe</a></div></section>
+<script>
+document.getElementById('gwb-sub-form').addEventListener('submit',async function(e){
+e.preventDefault();var f=e.target,m=document.getElementById('gwb-sub-msg');
+m.textContent='Subscribing…';
+try{var r=await fetch('https://globalwirebrief-api.magiccosmos765.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({email:f.email.value,website:f.website.value})});
+var d=await r.json();m.textContent=d.message||d.error||'Something went wrong.';
+if(d.ok)f.reset();}catch(err){m.textContent='Network error. Please try again.';}});
+</script></main>
 <footer><div class="wrap"><strong>GlobalWireBrief</strong> publishes short English-language briefings rewritten and summarized from publicly available reporting by established news organizations. We do not claim exclusives and we credit and link the original source on every article.<br><br>
 <strong>Disclaimer:</strong> Content is for general information only and is not financial, investment, legal or other professional advice. Markets and fast-moving events can change after publication; always check the linked original source before acting.<br><br>
-<a href="/about/">About &amp; Sources</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 GlobalWireBrief</div></footer>
+<a href="/about/">About &amp; Sources</a> · <a href="/subscribe/">Subscribe</a> · <a href="/unsubscribe/">Unsubscribe</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 GlobalWireBrief</div></footer>
 </body></html>

@@ -32,9 +32,49 @@ h1{font-size:38px;line-height:1.15;margin:8px 0}h2{font-size:26px;line-height:1.
 .sourcebox{background:#eef3fb;border:1px solid #c9d8f2;padding:14px 18px;margin:24px 0;font-family:Arial,sans-serif;font-size:14px}
 footer{background:#111;color:#ddd;font-family:Arial,sans-serif;font-size:13px;padding:28px 16px;margin-top:30px}
 footer .wrap{padding:0}footer a{color:#fff}
+.subscribe{background:#f6f6f2;border:1px solid #ddd;border-top:3px solid #b3001b;padding:22px;margin:34px 0 6px;text-align:center}
+.subscribe h2{margin:0 0 6px}.subscribe p{font-family:Arial,sans-serif;color:#444;margin:0 auto 14px;max-width:560px}
+.subscribe form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.subscribe input[type=email]{font-family:Arial,sans-serif;font-size:16px;padding:11px 14px;border:1px solid #999;min-width:min(320px,85vw)}
+.subscribe button{font-family:Arial,sans-serif;font-size:15px;font-weight:700;background:#b3001b;color:#fff;border:0;padding:11px 22px;cursor:pointer}
+.subscribe button:hover{background:#8f0016}.subscribe .hp{position:absolute;left:-9999px}
+.subscribe .msg{font-family:Arial,sans-serif;font-size:14px;margin-top:10px;min-height:20px}
+.subscribe .fine{font-size:12px;color:#777;margin-top:4px}
 @media(max-width:640px){.logo{font-size:32px}h1{font-size:29px}.dek{font-size:17px}nav a{margin:0 7px}}
 """
-def page(title,desc,path,body,extra=""):
+API="https://globalwirebrief-api.magiccosmos765.workers.dev"
+SUBSCRIBE_BOX=f"""<section class="subscribe" id="subscribe"><h2>The briefing, in your inbox</h2>
+<p>Free email updates when new world, markets and politics briefings publish. No spam, unsubscribe anytime.</p>
+<form id="gwb-sub-form"><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Subscribe free</button></form>
+<div class="msg" id="gwb-sub-msg" role="status"></div>
+<div class="fine">We store only your email address to send briefings. <a href="/unsubscribe/">Unsubscribe</a></div></section>
+<script>
+document.getElementById('gwb-sub-form').addEventListener('submit',async function(e){{
+e.preventDefault();var f=e.target,m=document.getElementById('gwb-sub-msg');
+m.textContent='Subscribing…';
+try{{var r=await fetch('{API}/subscribe',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+body:JSON.stringify({{email:f.email.value,website:f.website.value}})}});
+var d=await r.json();m.textContent=d.message||d.error||'Something went wrong.';
+if(d.ok)f.reset();}}catch(err){{m.textContent='Network error. Please try again.';}}}});
+</script>"""
+UNSUBSCRIBE_BODY=f"""<article class="article"><h1>Unsubscribe</h1>
+<p>Enter the email address you subscribed with and we will remove it from the GlobalWireBrief list immediately.</p>
+<section class="subscribe"><form id="gwb-unsub-form">
+<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+<button type="submit">Unsubscribe</button></form>
+<div class="msg" id="gwb-unsub-msg" role="status"></div></section>
+<script>
+document.getElementById('gwb-unsub-form').addEventListener('submit',async function(e){{
+e.preventDefault();var f=e.target,m=document.getElementById('gwb-unsub-msg');
+m.textContent='Working…';
+try{{var r=await fetch('{API}/unsubscribe',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+body:JSON.stringify({{email:f.email.value}})}});
+var d=await r.json();m.textContent=d.message||d.error||'Something went wrong.';
+if(d.ok)f.reset();}}catch(err){{m.textContent='Network error. Please try again.';}}}});
+</script></article>"""
+def page(title,desc,path,body,extra="",subscribe=True):
     url=BASE+path
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -47,11 +87,11 @@ def page(title,desc,path,body,extra=""):
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="/feed.xml"></head><body>
 <div class="topbar"><span>Friday, December 18, 2026</span><span>Summaries from public sources · Updated 13:52 UTC</span></div>
 <header><a class="logo" href="/">Global<span>Wire</span>Brief</a><div class="tag">{TAG}</div></header>
-<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a></nav>
-<main class="wrap">{body}</main>
+<nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a><a href="/subscribe/">Subscribe</a></nav>
+<main class="wrap">{body}{SUBSCRIBE_BOX if subscribe else ""}</main>
 <footer><div class="wrap"><strong>{BRAND}</strong> publishes short English-language briefings rewritten and summarized from publicly available reporting by established news organizations. We do not claim exclusives and we credit and link the original source on every article.<br><br>
 <strong>Disclaimer:</strong> Content is for general information only and is not financial, investment, legal or other professional advice. Markets and fast-moving events can change after publication; always check the linked original source before acting.<br><br>
-<a href="/about/">About &amp; Sources</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 {BRAND}</div></footer>
+<a href="/about/">About &amp; Sources</a> · <a href="/subscribe/">Subscribe</a> · <a href="/unsubscribe/">Unsubscribe</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a> · © 2026 {BRAND}</div></footer>
 </body></html>"""
 def card(a):
     return f"""<article class="card"><div class="kicker">{esc(a['category_label'])}</div>
@@ -91,7 +131,9 @@ about="""<article class="article"><h1>About &amp; Sources</h1>
 <h2>Disclaimer</h2><p>Content is for general information only. Nothing on GlobalWireBrief is financial, investment, legal or other professional advice, and nothing here is a recommendation to buy, sell or hold any asset. Always check the linked original source and, for financial decisions, a qualified adviser.</p>
 <h2>Corrections</h2><p>If a summary misstates the underlying reporting, the original source linked on the article controls, and the briefing should be corrected to match it.</p></article>"""
 write("about/index.html",page("About & Sources","How GlobalWireBrief summarizes public reporting with attribution, and its disclaimer.","/about/",about))
-urls=["/","/world/","/markets/","/politics/","/about/"]+[f"/article/{a['slug']}/" for a in arts]
+write("subscribe/index.html",page("Subscribe Free","Get GlobalWireBrief world, markets and politics briefings by free email. No spam, unsubscribe anytime.","/subscribe/","<article class='article'><h1>Subscribe free</h1><p>Join the GlobalWireBrief email list for short, sourced briefings on world events, markets and politics. Free forever, no spam, unsubscribe anytime.</p></article>"))
+write("unsubscribe/index.html",page("Unsubscribe","Remove your email from the GlobalWireBrief list.","/unsubscribe/",UNSUBSCRIBE_BODY,subscribe=False))
+urls=["/","/world/","/markets/","/politics/","/about/","/subscribe/"]+[f"/article/{a['slug']}/" for a in arts]
 write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
  "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls)+"</urlset>\n")
 write("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")

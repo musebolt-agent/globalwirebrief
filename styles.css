@@ -18,4 +18,12 @@ h1{font-size:38px;line-height:1.15;margin:8px 0}h2{font-size:26px;line-height:1.
 .sourcebox{background:#eef3fb;border:1px solid #c9d8f2;padding:14px 18px;margin:24px 0;font-family:Arial,sans-serif;font-size:14px}
 footer{background:#111;color:#ddd;font-family:Arial,sans-serif;font-size:13px;padding:28px 16px;margin-top:30px}
 footer .wrap{padding:0}footer a{color:#fff}
+.subscribe{background:#f6f6f2;border:1px solid #ddd;border-top:3px solid #b3001b;padding:22px;margin:34px 0 6px;text-align:center}
+.subscribe h2{margin:0 0 6px}.subscribe p{font-family:Arial,sans-serif;color:#444;margin:0 auto 14px;max-width:560px}
+.subscribe form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.subscribe input[type=email]{font-family:Arial,sans-serif;font-size:16px;padding:11px 14px;border:1px solid #999;min-width:min(320px,85vw)}
+.subscribe button{font-family:Arial,sans-serif;font-size:15px;font-weight:700;background:#b3001b;color:#fff;border:0;padding:11px 22px;cursor:pointer}
+.subscribe button:hover{background:#8f0016}.subscribe .hp{position:absolute;left:-9999px}
+.subscribe .msg{font-family:Arial,sans-serif;font-size:14px;margin-top:10px;min-height:20px}
+.subscribe .fine{font-size:12px;color:#777;margin-top:4px}
 @media(max-width:640px){.logo{font-size:32px}h1{font-size:29px}.dek{font-size:17px}nav a{margin:0 7px}}
