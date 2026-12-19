@@ -8,6 +8,9 @@ TAG="World, markets and politics — brief, sourced, in plain English."
 CATS={"world":"World / War","markets":"Markets","politics":"Politics"}
 arts=json.load(open(os.path.join(ROOT,"data/articles.json")))
 arts.sort(key=lambda a:a["published"],reverse=True)
+_latest=datetime.datetime.fromisoformat(arts[0]["published"].replace("Z","+00:00"))
+TOPDATE=_latest.strftime("%A, %B %-d, %Y"); TOPUPD=_latest.strftime("%H:%M UTC")
+LASTMOD=_latest.strftime("%Y-%m-%d"); METADATE=_latest.strftime("%B %-d, %Y")
 def esc(s): return html.escape(s,quote=True)
 def fmt(iso):
     d=datetime.datetime.fromisoformat(iso.replace("Z","+00:00"))
@@ -85,7 +88,7 @@ def page(title,desc,path,body,extra="",subscribe=True):
 <meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
 {extra}<link rel="stylesheet" href="/styles.css">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="/feed.xml"></head><body>
-<div class="topbar"><span>Friday, December 18, 2026</span><span>Summaries from public sources · Updated 13:52 UTC</span></div>
+<div class="topbar"><span>{TOPDATE}</span><span>Summaries from public sources · Updated {TOPUPD}</span></div>
 <header><a class="logo" href="/">Global<span>Wire</span>Brief</a><div class="tag">{TAG}</div></header>
 <nav><a href="/">Latest</a><a href="/world/">World / War</a><a href="/markets/">Markets</a><a href="/politics/">Politics</a><a href="/about/">About &amp; Sources</a><a href="/subscribe/">Subscribe</a></nav>
 <main class="wrap">{body}{SUBSCRIBE_BOX if subscribe else ""}</main>
@@ -106,7 +109,7 @@ body=f"""<section class="lead"><div class="kicker">Top story · {esc(lead['categ
 <h1><a href="/article/{lead['slug']}/" style="color:#111">{esc(lead['title'])}</a></h1>
 <p class="dek">{esc(lead['dek'])}</p><div class="meta">{fmt(lead['published'])} · Source: {esc(lead['source_name'])}, {esc(lead['source_date'])}</div></section>
 <h2>Latest briefings</h2><div class="grid">{''.join(card(a) for a in arts[1:])}</div>"""
-write("index.html",page("World, Markets and Politics News Briefings",TAG+" Summarized from public sources with attribution, updated December 18, 2026.","/",body))
+write("index.html",page("World, Markets and Politics News Briefings",TAG+" Summarized from public sources with attribution, updated "+METADATE+".","/",body))
 for slug,label in CATS.items():
     items=[a for a in arts if a["category"]==slug]
     b=f"<h1>{label}</h1><p class='dek'>Latest {label.lower()} briefings, summarized from public reporting with full source attribution.</p><div class='grid'>{''.join(card(a) for a in items)}</div>"
@@ -135,7 +138,7 @@ write("subscribe/index.html",page("Subscribe Free","Get GlobalWireBrief world, m
 write("unsubscribe/index.html",page("Unsubscribe","Remove your email from the GlobalWireBrief list.","/unsubscribe/",UNSUBSCRIBE_BODY,subscribe=False))
 urls=["/","/world/","/markets/","/politics/","/about/","/subscribe/"]+[f"/article/{a['slug']}/" for a in arts]
 write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
- "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls)+"</urlset>\n")
+ "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 write("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 items="".join(f"<item><title>{esc(a['title'])}</title><link>{BASE}/article/{a['slug']}/</link><guid>{BASE}/article/{a['slug']}/</guid><pubDate>{datetime.datetime.fromisoformat(a['published'].replace('Z','+00:00')).strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate><description>{esc(a['dek'])} Source: {esc(a['source_name'])}.</description></item>" for a in arts)
 write("feed.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND}</title><link>{BASE}/</link><description>{TAG}</description>{items}</channel></rss>\n')
